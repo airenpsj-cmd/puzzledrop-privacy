@@ -1,0 +1,192 @@
+/* Puzzledrop site. Plain CSS, no build step, no external files.
+   Colours follow the game (docs/design/01-visual-style.md). Light and dark follow the device. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f5f6ff;
+  --panel: #ffffff;
+  --line: #d3d9f6;
+  --text: #1b1d4a;
+  --muted: #4b5189;
+  --link: #2a3fb4;
+  --accent: #ffc833;
+  --accent-low: #c98a12;
+  --accent-ink: #2a1857;
+  --todo-bg: #ffe08a;
+  --todo-ink: #2a1857;
+  --danger: #c4203c;
+  --code-bg: #e9ecff;
+  --shadow: 0 6px 18px rgba(20, 22, 63, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101233;
+    --panel: #1b1f5a;
+    --line: #3a45a3;
+    --text: #ffffff;
+    --muted: #c7d0ff;
+    --link: #9fd8ff;
+    --code-bg: #262b72;
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 "Segoe UI", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  overflow-wrap: break-word;
+}
+
+:lang(ko) { word-break: keep-all; }
+
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+.narrow { max-width: 780px; }
+
+/* ---------- top bar ---------- */
+
+.top { background: #14163f; color: #fff; }
+.top .wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; margin-right: auto; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.top nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.top nav a { color: #dfe5ff; text-decoration: none; padding: 8px 10px; border-radius: 10px; font-size: 15px; }
+.top nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.top nav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -3px 0 var(--accent); border-radius: 10px 10px 0 0; }
+
+/* ---------- draft banner and placeholders ---------- */
+
+.draft {
+  background: var(--danger); color: #fff; font-weight: 600; text-align: center;
+  padding: 10px 20px; font-size: 15px; line-height: 1.4;
+}
+
+mark.todo {
+  background: var(--todo-bg); color: var(--todo-ink);
+  border: 2px dashed var(--accent-low); border-radius: 6px;
+  padding: 0 5px; font-weight: 600; font-size: 0.93em;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+
+/* ---------- landing ---------- */
+
+.hero {
+  color: #fff;
+  background:
+    radial-gradient(90% 80% at 0% 100%, rgba(25, 179, 176, 0.45), transparent 60%),
+    radial-gradient(80% 80% at 100% 40%, rgba(122, 60, 216, 0.5), transparent 65%),
+    linear-gradient(160deg, #2b3fb4 0%, #2a1f7c 50%, #1a1450 100%);
+  padding: 44px 0 52px;
+}
+.hero .wrap { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: center; }
+.hero h1 { font-size: clamp(38px, 8vw, 60px); line-height: 1.05; margin: 0 0 12px; letter-spacing: 0.01em; }
+.hero p.lead { font-size: clamp(18px, 2.6vw, 22px); margin: 0 0 22px; color: #e6eaff; max-width: 32em; }
+.hero img { border-radius: 18px; box-shadow: 0 14px 34px rgba(10, 12, 38, 0.55); width: 100%; }
+.soon {
+  display: inline-block; background: var(--accent); color: var(--accent-ink);
+  border-bottom: 4px solid var(--accent-low); border-radius: 999px;
+  padding: 10px 22px; font-weight: 700; font-size: 18px;
+}
+.soon-note { display: block; margin-top: 10px; font-size: 14px; color: #c7d0ff; }
+
+@media (min-width: 860px) {
+  .hero .wrap { grid-template-columns: 5fr 6fr; }
+}
+
+section.block { padding: 40px 0 8px; }
+section.block h2 { font-size: 26px; line-height: 1.25; margin: 0 0 14px; }
+section.block > .wrap > p { color: var(--muted); margin: 0 0 16px; max-width: 46em; }
+
+ul.points { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+ul.points li {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px 16px 12px 44px; position: relative;
+}
+ul.points li::before {
+  content: ""; position: absolute; left: 16px; top: 18px; width: 16px; height: 16px; border-radius: 4px;
+  background: var(--accent); border-bottom: 3px solid var(--accent-low);
+}
+@media (min-width: 760px) {
+  ul.points.two { grid-template-columns: 1fr 1fr; }
+}
+
+.shots {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 68%; gap: 14px;
+  overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 16px; margin: 0 -20px;
+}
+.shots figure { margin: 0; scroll-snap-align: center; position: relative; }
+.shots img { border-radius: 16px; box-shadow: var(--shadow); width: 100%; aspect-ratio: 9 / 16; background: #1a1450; }
+.shots figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 760px) {
+  .shots { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; padding: 4px 0 16px; margin: 0; }
+}
+
+.closing { font-size: 20px; font-weight: 700; margin: 28px 0 0; }
+
+/* ---------- text pages ---------- */
+
+main.doc { padding: 28px 0 40px; }
+main.doc h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.2; margin: 0 0 16px; }
+main.doc h2 { font-size: 23px; line-height: 1.3; margin: 36px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+main.doc h3 { font-size: 19px; margin: 24px 0 8px; }
+main.doc p, main.doc li { max-width: 46em; }
+main.doc li { margin: 6px 0; }
+main.doc ul, main.doc ol { padding-left: 1.3em; }
+
+code { background: var(--code-bg); border-radius: 5px; padding: 1px 5px; font: 0.9em/1.4 Consolas, "Cascadia Mono", Menlo, monospace; }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px 10px; margin: 18px 0; box-shadow: var(--shadow); }
+.card h2:first-child, .card h3:first-child { border-top: 0; margin-top: 12px; padding-top: 0; }
+
+/* what changes when online play is switched on: shown on draft pages, not part of the first release */
+.later {
+  border: 2px dashed var(--accent-low); border-radius: 14px; background: var(--panel);
+  padding: 4px 16px 10px; margin: 32px 0 18px;
+}
+.later > .later-tag {
+  display: inline-block; margin: 12px 0 0; padding: 2px 10px; border-radius: 8px;
+  background: var(--todo-bg); color: var(--todo-ink); font-weight: 700; font-size: 0.93em;
+}
+.later h2 { border-top: 0; margin-top: 12px; padding-top: 0; }
+
+details.notes {
+  border: 2px dashed var(--accent-low); border-radius: 14px; background: var(--panel);
+  padding: 10px 16px; margin: 18px 0 28px;
+}
+details.notes > summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+details.notes h2 { border-top: 0; margin-top: 12px; padding-top: 0; font-size: 20px; }
+blockquote { margin: 12px 0; padding: 8px 14px; border-left: 4px solid var(--accent-low); background: var(--code-bg); border-radius: 0 10px 10px 0; }
+blockquote p { margin: 4px 0; }
+
+.table-wrap { overflow-x: auto; margin: 14px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.5; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--code-bg); }
+
+/* On a phone a wide table becomes a stack of small cards, one per row. */
+@media (max-width: 640px) {
+  table, tbody, tr, td { display: block; width: 100%; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tr { border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; padding: 4px 10px; background: var(--panel); }
+  td { border: 0; padding: 6px 0; }
+  td + td { border-top: 1px solid var(--line); }
+  td[data-label]::before { content: attr(data-label); display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+}
+
+/* ---------- footer ---------- */
+
+footer { margin-top: 44px; background: #14163f; color: #c7d0ff; font-size: 15px; }
+footer .wrap { padding-top: 22px; padding-bottom: 26px; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; }
+footer a { color: #dfe5ff; }
+footer .who { margin-right: auto; }
